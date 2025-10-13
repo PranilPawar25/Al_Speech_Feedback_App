@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Speech Feedback Result</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+            background-color: #f4f4f4;
+        }
+
+        .container {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #aaa;
+            max-width: 800px;
+            margin: auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        h2 {
+            color: #007acc;
+        }
+
+        p {
+            font-size: 1.1em;
+            line-height: 1.6em;
+        }
+
+        .feedback-section {
+            margin-top: 25px;
+        }
+
+        a.button {
+            display: block;
+            text-align: center;
+            margin-top: 30px;
+            padding: 10px;
+            background-color: #007acc;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            width: 150px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        a.button:hover {
+            background-color: #005f8a;
+        }
+
+        ul {
+            text-align: left;
+            background-color: #f9f9f9;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #007acc;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
+        .overall-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+
+        .score {
+            font-size: 1.5em;
+            font-weight: bold;
+            text-align: center;
+            margin: 10px 0;
+            padding: 10px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Speech Feedback Result</h1>
+
+        {% if transcription and ('[Demo transcription' in transcription or 'demo' in transcription.lower()) %}
+        <div style="background-color: #fff3cd; padding: 15px; border-radius: 5px; margin-bottom: 20px; border-left: 4px solid #ffc107;">
+            <strong>📝 Speech Demo Mode:</strong> Speech transcription is using sample data since FFmpeg is not installed. Body language analysis is real and based on your actual video. <a href="/ffmpeg_error" style="color: #007acc;">Install FFmpeg for real speech analysis</a>.
+        </div>
+        {% endif %}
+
+        {% if overall_feedback %}
+        <div class="feedback-section overall-section">
+            <h2>📊 Overall Assessment</h2>
+            <div class="score">Score: {{ overall_feedback.score }}</div>
+            <p>{{ overall_feedback.overall_assessment|safe }}</p>
+            {% for detail in overall_feedback.detailed_feedback %}
+                <p>{{ detail|safe }}</p>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <div class="feedback-section">
+            <h2>🗣️ Transcription:</h2>
+            <p>{{ transcription }}</p>
+        </div>
+
+        <div class="feedback-section">
+            <h2>✍️ Grammar Feedback:</h2>
+            {% if grammar_feedback %}
+                {% if grammar_feedback|length > 0 %}
+                    <ul>
+                    {% for issue in grammar_feedback %}
+                        <li>
+                            <strong>{{ issue.message }}</strong>
+                            {% if issue.suggestions %}
+                                <br>Suggestions: {{ issue.suggestions|join(', ') }}
+                            {% endif %}
+                        </li>
+                    {% endfor %}
+                    </ul>
+                {% else %}
+                    <p>✅ No grammar issues detected! Great job!</p>
+                {% endif %}
+            {% else %}
+                <p>Could not analyze grammar.</p>
+            {% endif %}
+        </div>
+
+        <div class="feedback-section">
+            <h2>🧍 Body Language Feedback:</h2>
+            <p>{{ body_feedback }}</p>
+        </div>
+
+        <a href="/" class="button">Upload Another</a>
+    </div>
+</body>
+</html>

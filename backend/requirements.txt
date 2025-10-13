@@ -1,0 +1,8 @@
+flask
+opencv-python
+torch
+transformers
+numpy
+openai-whisper
+language-tool-python
+ffmpeg-python

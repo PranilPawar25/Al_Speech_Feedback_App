@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Speech Feedback App</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            max-width: 600px;
+            margin: auto;
+            text-align: center;
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+        }
+        .upload-area {
+            border: 2px dashed #007acc;
+            border-radius: 10px;
+            padding: 40px;
+            margin: 20px 0;
+            background-color: #f8f9fa;
+        }
+        input[type="file"] {
+            margin: 20px 0;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            width: 100%;
+            max-width: 300px;
+        }
+        button {
+            background-color: #007acc;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1em;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        button:hover {
+            background-color: #005f8a;
+        }
+        button:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+        .info {
+            background-color: #e3f2fd;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+            text-align: left;
+        }
+        .loading {
+            display: none;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎤 AI Speech Feedback App</h1>
+        <p>Upload a video of yourself speaking to get AI-powered feedback on your speech clarity, grammar, and body language.</p>
+        
+        <div class="info">
+            <strong>📋 What we analyze:</strong>
+            <ul>
+                <li>🗣️ Speech transcription and clarity</li>
+                <li>✍️ Grammar and language usage</li>
+                <li>👁️ Eye contact and facial expressions</li>
+                <li>🏃 Posture and body positioning</li>
+                <li>👋 Hand gestures and movement</li>
+            </ul>
+            <strong>📁 Supported formats:</strong> MP4, MOV, AVI, MKV
+        </div>
+
+        <form action="/upload" method="POST" enctype="multipart/form-data" id="uploadForm">
+            <div class="upload-area">
+                <p>📹 Select your video file</p>
+                <input type="file" name="video" accept="video/*" required id="videoFile">
+            </div>
+            <button type="submit" id="submitBtn">Analyze Video</button>
+            <div class="loading" id="loading">
+                <p>🔄 Processing your video... This may take a few minutes.</p>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('uploadForm').addEventListener('submit', function() {
+            document.getElementById('submitBtn').disabled = true;
+            document.getElementById('submitBtn').textContent = 'Processing...';
+            document.getElementById('loading').style.display = 'block';
+        });
+    </script>
+</body>
+</html>
