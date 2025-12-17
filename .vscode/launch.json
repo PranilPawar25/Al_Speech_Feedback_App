@@ -1,0 +1,45 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "🚀 Run Real Analysis App",
+            "type": "python",
+            "request": "launch",
+            "program": "${workspaceFolder}/backend/app_real.py",
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}",
+            "env": {
+                "FLASK_ENV": "development",
+                "FLASK_DEBUG": "1"
+            },
+            "args": []
+        },
+        {
+            "name": "🎭 Run Demo App",
+            "type": "python",
+            "request": "launch",
+            "program": "${workspaceFolder}/backend/app_simple.py",
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}",
+            "env": {
+                "FLASK_ENV": "development"
+            }
+        },
+        {
+            "name": "🧪 Test Enhanced Speech",
+            "type": "python",
+            "request": "launch",
+            "program": "${workspaceFolder}/backend/test_enhanced_speech.py",
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}"
+        },
+        {
+            "name": "🔍 Check Dependencies",
+            "type": "python",
+            "request": "launch",
+            "program": "${workspaceFolder}/backend/check_dependencies.py",
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}"
+        }
+    ]
+}

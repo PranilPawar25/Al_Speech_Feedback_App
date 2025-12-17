@@ -1,109 +1,235 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
-    <title>AI Speech Feedback App</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 30px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-        }
-        .container {
-            background: white;
-            padding: 40px;
-            border-radius: 15px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-            max-width: 600px;
-            margin: auto;
-            text-align: center;
-        }
-        h1 {
-            color: #333;
-            margin-bottom: 30px;
-        }
-        .upload-area {
-            border: 2px dashed #007acc;
-            border-radius: 10px;
-            padding: 40px;
-            margin: 20px 0;
-            background-color: #f8f9fa;
-        }
-        input[type="file"] {
-            margin: 20px 0;
-            padding: 10px;
-            border: 1px solid #ddd;
-            border-radius: 5px;
-            width: 100%;
-            max-width: 300px;
-        }
-        button {
-            background-color: #007acc;
-            color: white;
-            padding: 15px 30px;
-            border: none;
-            border-radius: 5px;
-            font-size: 1.1em;
-            cursor: pointer;
-            margin-top: 20px;
-        }
-        button:hover {
-            background-color: #005f8a;
-        }
-        button:disabled {
-            background-color: #ccc;
-            cursor: not-allowed;
-        }
-        .info {
-            background-color: #e3f2fd;
-            padding: 20px;
-            border-radius: 5px;
-            margin: 20px 0;
-            text-align: left;
-        }
-        .loading {
-            display: none;
-            margin-top: 20px;
-        }
-    </style>
-</head>
-<body>
-    <div class="container">
-        <h1>🎤 AI Speech Feedback App</h1>
-        <p>Upload a video of yourself speaking to get AI-powered feedback on your speech clarity, grammar, and body language.</p>
-        
-        <div class="info">
-            <strong>📋 What we analyze:</strong>
-            <ul>
-                <li>🗣️ Speech transcription and clarity</li>
-                <li>✍️ Grammar and language usage</li>
-                <li>👁️ Eye contact and facial expressions</li>
-                <li>🏃 Posture and body positioning</li>
-                <li>👋 Hand gestures and movement</li>
-            </ul>
-            <strong>📁 Supported formats:</strong> MP4, MOV, AVI, MKV
-        </div>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Speech Analysis - Professional Presentation Feedback</title>
+    <meta name="description"
+        content="Get AI-powered feedback on your presentation skills including speech analysis, grammar checking, and body language assessment using advanced YOLO technology.">
+    <meta name="keywords"
+        content="AI speech analysis, presentation feedback, body language analysis, grammar check, YOLO pose detection">
+    <meta name="author" content="AI Speech Feedback App">
 
-        <form action="/upload" method="POST" enctype="multipart/form-data" id="uploadForm">
-            <div class="upload-area">
-                <p>📹 Select your video file</p>
-                <input type="file" name="video" accept="video/*" required id="videoFile">
-            </div>
-            <button type="submit" id="submitBtn">Analyze Video</button>
-            <div class="loading" id="loading">
-                <p>🔄 Processing your video... This may take a few minutes.</p>
-            </div>
-        </form>
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="AI Speech Analysis - Professional Presentation Feedback">
+    <meta property="og:description"
+        content="Advanced AI-powered analysis of your presentation skills with real-time feedback.">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:title" content="AI Speech Analysis">
+    <meta property="twitter:description" content="Get professional feedback on your presentation skills with AI.">
+
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/components.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/progress.css') }}">
+</head>
+
+<body>
+    <!-- Skip link for accessibility -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <div class="main-container" id="main-content" role="main">
+        <!-- Header Section -->
+        <header class="header">
+            <h1>🎤 AI Speech Analysis</h1>
+            <p>Advanced AI-powered feedback on your presentation skills</p>
+        </header>
+
+        <!-- Content Section -->
+        <main class="content">
+            <!-- Error and Success Messages -->
+            <div id="errorMessage" class="error-message" role="alert" aria-live="polite"></div>
+            <div id="successMessage" class="success-message" role="status" aria-live="polite"></div>
+
+            <!-- Features Grid -->
+            <section class="features-grid" aria-label="Analysis Features">
+                <div class="feature-card" tabindex="0" role="button" aria-label="Speech Analysis Feature">
+                    <span class="feature-icon" aria-hidden="true">🗣️</span>
+                    <div class="feature-title">Speech Analysis</div>
+                    <div class="feature-desc">AI transcription & clarity assessment</div>
+                </div>
+                <div class="feature-card" tabindex="0" role="button" aria-label="Grammar Check Feature">
+                    <span class="feature-icon" aria-hidden="true">✍️</span>
+                    <div class="feature-title">Grammar Check</div>
+                    <div class="feature-desc">Advanced language & grammar analysis</div>
+                </div>
+                <div class="feature-card" tabindex="0" role="button" aria-label="Body Language Feature">
+                    <span class="feature-icon" aria-hidden="true">🎭</span>
+                    <div class="feature-title">Body Language</div>
+                    <div class="feature-desc">YOLO-powered movement tracking</div>
+                </div>
+                <div class="feature-card" tabindex="0" role="button" aria-label="Detailed Scoring Feature">
+                    <span class="feature-icon" aria-hidden="true">📊</span>
+                    <div class="feature-title">Detailed Scoring</div>
+                    <div class="feature-desc">Comprehensive performance metrics</div>
+                </div>
+            </section>
+
+            <!-- Analysis Mode Selection -->
+            <section class="analysis-mode-section" aria-label="Analysis Mode Selection">
+                <h3 class="mode-title">🎯 Choose Your Analysis Type</h3>
+                <div class="mode-selection">
+                    <div class="mode-card active" id="fullAnalysis" data-mode="full">
+                        <div class="mode-icon">🎭</div>
+                        <div class="mode-name">Full Analysis</div>
+                        <div class="mode-desc">Complete analysis including body language, speech, and grammar</div>
+                        <div class="mode-features">
+                            <span class="feature-tag">🗣️ Speech</span>
+                            <span class="feature-tag">✍️ Grammar</span>
+                            <span class="feature-tag">🎭 Body Language</span>
+                        </div>
+                    </div>
+                    <div class="mode-card" id="vocalAnalysis" data-mode="vocal">
+                        <div class="mode-icon">🎤</div>
+                        <div class="mode-name">Vocal Only</div>
+                        <div class="mode-desc">Focus on speech clarity, grammar, and vocal delivery</div>
+                        <div class="mode-features">
+                            <span class="feature-tag">🗣️ Speech</span>
+                            <span class="feature-tag">✍️ Grammar</span>
+                            <span class="feature-tag">🎵 Tone</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Upload Section -->
+            <section class="upload-section" aria-label="Video Upload">
+                <form action="/upload" method="POST" enctype="multipart/form-data" id="uploadForm" novalidate>
+                    <input type="hidden" name="analysis_mode" id="analysisMode" value="full">
+                    <div class="upload-area" id="uploadArea" role="button" tabindex="0"
+                        aria-label="Click to select video file or drag and drop" aria-describedby="upload-instructions">
+                        <div class="upload-icon" aria-hidden="true">📹</div>
+                        <div class="upload-text">Drop your video here or click to browse</div>
+                        <div class="upload-subtext" id="upload-instructions">
+                            Upload a video of yourself speaking for AI analysis
+                        </div>
+                        <input type="file" name="video" accept="video/*" required id="videoFile" class="file-input"
+                            aria-label="Select video file">
+
+                        <div class="file-info" id="fileInfo" role="status">
+                            <div class="file-name" id="fileName"></div>
+                            <div class="file-size" id="fileSize"></div>
+                        </div>
+                    </div>
+
+                    <div style="text-align: center;">
+                        <button type="submit" class="upload-btn" id="submitBtn" disabled aria-describedby="submit-help">
+                            🚀 Start AI Analysis
+                        </button>
+                        <div id="submit-help" class="sr-only">
+                            Select a video file first to enable analysis
+                        </div>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Supported Formats -->
+            <section class="supported-formats" aria-label="Supported File Formats">
+                <div class="formats-title">
+                    📁 Supported Video Formats
+                </div>
+                <div class="formats-list" role="list">
+                    <span class="format-tag" role="listitem">MP4</span>
+                    <span class="format-tag" role="listitem">MOV</span>
+                    <span class="format-tag" role="listitem">AVI</span>
+                    <span class="format-tag" role="listitem">MKV</span>
+                </div>
+
+            </section>
+
+            <!-- Progress Section -->
+            <section class="progress-section" id="progressSection" aria-label="Analysis Progress" aria-live="polite">
+                <div class="progress-circle" id="progressCircle" role="progressbar" aria-valuenow="0" aria-valuemin="0"
+                    aria-valuemax="100">
+                    <div class="progress-ring"></div>
+                    <div class="progress-percentage" id="progressPercentage">0%</div>
+                </div>
+
+                <div class="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+                    <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+                </div>
+
+                <div class="time-estimate" id="timeEstimate">
+                    Processing your video...
+                </div>
+
+                <div class="progress-text" id="progressText">AI Analysis in Progress</div>
+                <div class="progress-subtext" id="progressSubtext">Please wait while we analyze your video...</div>
+
+                <div class="status-steps" role="list" aria-label="Analysis Steps">
+                    <div class="status-step" id="step1" role="listitem">
+                        <span aria-hidden="true">📹</span>
+                        <span id="step1Text">Uploading Video</span>
+                    </div>
+                    <div class="status-step" id="step2" role="listitem">
+                        <span aria-hidden="true">🎤</span>
+                        <span id="step2Text">Speech Analysis</span>
+                    </div>
+                    <div class="status-step" id="step3" role="listitem">
+                        <span aria-hidden="true">✍️</span>
+                        <span id="step3Text">Grammar Check</span>
+                    </div>
+                    <div class="status-step" id="step4" role="listitem">
+                        <span aria-hidden="true">🎭</span>
+                        <span id="step4Text">Body Language</span>
+                    </div>
+                    <div class="status-step" id="step5" role="listitem">
+                        <span aria-hidden="true">📊</span>
+                        <span id="step5Text">Generating Report</span>
+                    </div>
+                </div>
+
+                <!-- Progress Details -->
+                <div class="progress-details" id="progressDetails" style="display: none;">
+                    <h4>📋 Analysis Details</h4>
+                    <ul>
+                        <li>
+                            <span>Video Processing</span>
+                            <span class="progress-status pending" id="videoStatus">Pending</span>
+                        </li>
+                        <li>
+                            <span>Speech Recognition</span>
+                            <span class="progress-status pending" id="speechStatus">Pending</span>
+                        </li>
+                        <li>
+                            <span>Grammar Analysis</span>
+                            <span class="progress-status pending" id="grammarStatus">Pending</span>
+                        </li>
+                        <li>
+                            <span>Body Language (YOLO)</span>
+                            <span class="progress-status pending" id="bodyStatus">Pending</span>
+                        </li>
+                        <li>
+                            <span>Report Generation</span>
+                            <span class="progress-status pending" id="reportStatus">Pending</span>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+        </main>
     </div>
 
+    <!-- JavaScript -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.0.1/socket.io.js"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+
+    <!-- Analytics and Performance Monitoring (placeholder) -->
     <script>
-        document.getElementById('uploadForm').addEventListener('submit', function() {
-            document.getElementById('submitBtn').disabled = true;
-            document.getElementById('submitBtn').textContent = 'Processing...';
-            document.getElementById('loading').style.display = 'block';
+        // Performance monitoring
+        window.addEventListener('load', function () {
+            const loadTime = performance.now();
+            console.log(`Page loaded in ${loadTime.toFixed(2)}ms`);
+        });
+
+        // Error tracking
+        window.addEventListener('error', function (e) {
+            console.error('JavaScript error:', e.error);
         });
     </script>
 </body>
+
 </html>
